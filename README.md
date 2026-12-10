@@ -5,11 +5,11 @@ This directory contains the relational database components for Phase 3 of the Au
 
 ## Github Repository
 
-Repository URL: https://github.com/rxcrpdm/AMRFMDB/tree/main
+Repository URL: `https://github.com/rxcrpdm/AMRFMDB/tree/main`
 
-ssh based git clone handle: git@github.com:rxcrpdm/AMRFMDB.git
+ssh based git clone handle: `git@github.com:rxcrpdm/AMRFMDB.git`
 
-https based git clone handle: https://github.com/rxcrpdm/AMRFMDB.git
+https based git clone handle: `https://github.com/rxcrpdm/AMRFMDB.git`
 
 ## Host Operating System
 
@@ -18,36 +18,48 @@ All the scripts and application programs have been developed and tested in Ubunt
 ## Directory structure
 
 ``` text
-rdbms/
-├── dbconfig/
-│   ├── create_database.sql
-│   ├── create_tables.sql
-│   ├── create_user.sql
-│   ├── delete_database.sql
-│   ├── delete_user.sql
-│   └── populate_tables.sql
-├── dbctrl/
-│   ├── dbstart.sh
-│   ├── dbstatus.sh
-│   └── dbstop.sh
-├── services/
-│   ├── robot_maintenance_history_manager.py
-│   ├── robot_mission_assignment.py
-│   ├── robot_mission_history_viewer.py
-│   └── robot_status_monitor.py
-└── setup/
-    └── install.sh
+AMRFMDB/
+├── rdbms
+│   ├── 3NF_schema
+│   │   └── third_normal_form_schema.md
+│   ├── dbconfig
+│   │   ├── create_database.sql
+│   │   ├── create_tables.sql
+│   │   ├── create_user.sql
+│   │   ├── delete_database.sql
+│   │   ├── delete_tables.sql
+│   │   ├── delete_user.sql
+│   │   ├── depopulate_tables.sql
+│   │   └── populate_tables.sql
+│   ├── dbctrl
+│   │   ├── dbstart.sh
+│   │   ├── dbstatus.sh
+│   │   └── dbstop.sh
+│   ├── services
+│   │   ├── robot_maintenance_history_manager.py
+│   │   ├── robot_mission_assignment.py
+│   │   ├── robot_mission_history_viewer.py
+│   │   └── robot_status_monitor.py
+│   └── setup
+│       └── install.sh
+└── README.md
 ```
 
 ## Directory and File Overview
 
-### `rdbms/setup/` --- Database Server, Client, Python IDE Installation
+### `AMRFMDB/rdbms/3NF_schema/` --- Schema Document For 3rd Normal Form Compliance Rationale.
+
+  |File                                   |  Description                                                                        |
+  |---------------------------------------|-------------------------------------------------------------------------------------|
+  |`third_normal_form_schema.md`          | Schema Document For 3rd Normal Form Compliance Rationale.   
+
+### `AMRFMDB/rdbms/setup/` --- Database Server, Client, Python IDE Installation
 
   |File                                   |  Description                                                                        |
   |---------------------------------------|-------------------------------------------------------------------------------------|
   |`install.sh`                           | Installs MySQL, Python, the Python-MySQL connector, and the PyCharm IDE.   
 
-### `rdbms/dbconfig/` --- Database configuration
+### `AMRFMDB/rdbms/dbconfig/` --- Database configuration
 
 This folder contains SQL scripts for creating, initializing, and removing the MySQL database and its user.
 
@@ -56,14 +68,16 @@ This folder contains SQL scripts for creating, initializing, and removing the My
   |`create_database.sql                 ` |  Creates the `AMRFM_DB` database.                            |
   |`create_tables.sql`                    |  Creates the tables in `AMRFM_DB`.                           |
   |`create_user.sql`                      |  Creates the MySQL user `racrv` for access to `AMRFM_DB`.    |
-  |`populate_tables.sql`                  |  Populates the database tables with data.                    |
+  |`populate_tables.sql`                  |  Inserts records into the database tables.                    |
   |`delete_database.sql`                  |  Deletes the `AMRFM_DB` database.                            |
+  |`delete_tables.sql`                    |  Deletes the tables in `AMRFM_DB`.                           |
+  |`depopulate_tables.sql`                |  Deletes records from the database tables.                    |
   |`delete_user.sql`                      |  Deletes the MySQL user `racrv`.                             |
 
 
 **Caution:** The deletion scripts are destructive. Review them and confirm that you no longer need the database or user before running them.
 
-### `rdbms/dbctrl/` --- MySQL server controls
+### `AMRFMDB/rdbms/dbctrl/` --- MySQL server controls
 
 These Bash scripts manage the MySQL database server.
 
@@ -73,7 +87,7 @@ These Bash scripts manage the MySQL database server.
   |`dbstatus.sh`                          |  Checks the MySQL database server status.                           |
   |`dbstop.sh`                            |  Stops the MySQL database server.                                   |
 
-### `rdbms/services/` --- Robot fleet database services
+### `AMRFMDB/rdbms/services/` --- Robot fleet database services
 
 These Python scripts contain embedded SQL and provide application-level operations against the database.
 
@@ -99,7 +113,7 @@ You may need administrator privileges to install packages or manage the MySQL se
 
 ## Setup and Usage
 
-Run commands from the `rdbms/` directory unless otherwise noted. Adjust paths if you are running them from another directory.
+Run commands from the `AMRFMDB/rdbms/` directory unless otherwise noted. Adjust paths if you are running them from another directory.
 
 1.  **Install the required software.**
 
@@ -159,8 +173,10 @@ Do not commit real passwords or other secrets to version control. Use an appropr
 
 ## Removing database resources
 
-The `dbconfig/` directory includes scripts to delete the database and its user:
+The `AMRFMDB/rdbms/dbconfig/` directory includes scripts to delete the database, database tables and its user:
 
+-   `depopulate_tables.sql`
+-   `delete_tables.sql`
 -   `delete_database.sql`
 -   `delete_user.sql`
 
