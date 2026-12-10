@@ -2,6 +2,19 @@
 
 This directory contains the relational database components for Phase 3 of the Autonomous Mobile Robot Fleet Management (AMRFM) project. It includes MySQL database setup scripts, database lifecycle controls, and Python services that interact with the database.
 
+
+## Github Repository
+
+Repository URL: https://github.com/rxcrpdm/AMRFMDB/tree/main
+
+ssh based git clone handle: git@github.com:rxcrpdm/AMRFMDB.git
+
+https based git clone handle: https://github.com/rxcrpdm/AMRFMDB.git
+
+## Host Operating System
+
+All the scripts and application programs have been developed and tested in Ubuntu Linux 22.04.
+
 ## Directory structure
 
 ``` text
